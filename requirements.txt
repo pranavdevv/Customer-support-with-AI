@@ -1,0 +1,7 @@
+flask
+scikit-learn
+rank-bm25
+sentence-transformers
+numpy
+joblib
+pytest

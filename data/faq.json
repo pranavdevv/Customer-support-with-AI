@@ -1,0 +1,218 @@
+[
+  {
+    "id": "faq-01",
+    "category": "account",
+    "question": "How do I reset my password?",
+    "answer": "Click 'Forgot Password' on the sign-in page and enter your registered email address. We will send a password reset link that stays valid for 30 minutes."
+  },
+  {
+    "id": "faq-02",
+    "category": "account",
+    "question": "How do I change the email address on my account?",
+    "answer": "Open Account Settings from the top-right menu, select Profile, and click Edit next to your email address. You will need to confirm the new address via a verification link."
+  },
+  {
+    "id": "faq-03",
+    "category": "account",
+    "question": "I cannot sign in because my two-factor authentication code is not working.",
+    "answer": "Make sure your device clock is synced automatically, as TOTP codes depend on accurate time. If you still cannot log in, use one of your saved backup recovery codes or contact support to verify your identity."
+  },
+  {
+    "id": "faq-04",
+    "category": "account",
+    "question": "Why is my account locked after multiple failed login attempts?",
+    "answer": "For security, accounts temporarily lock for 15 minutes after five consecutive wrong passwords. Wait 15 minutes and try again, or reset your password to regain access sooner."
+  },
+  {
+    "id": "faq-05",
+    "category": "account",
+    "question": "How can I delete or deactivate my account?",
+    "answer": "Go to Account Settings, scroll to the Danger Zone section, and choose Deactivate or Permanently Delete Account. Active subscriptions must be cancelled first so no future charges occur."
+  },
+  {
+    "id": "faq-06",
+    "category": "account",
+    "question": "How do I add or remove team members in my workspace?",
+    "answer": "Workspace admins can open Settings > Team Members to invite new users by email or revoke existing access. Changes take effect immediately for seat permissions."
+  },
+  {
+    "id": "faq-07",
+    "category": "billing",
+    "question": "Why was I charged twice for my subscription?",
+    "answer": "Duplicate charges usually happen when a payment attempt is retried or two accounts share the same card. Check your billing history for two invoice IDs and send both to us so we can reverse the duplicate charge."
+  },
+  {
+    "id": "faq-08",
+    "category": "billing",
+    "question": "How do I download my monthly invoices and receipts?",
+    "answer": "Visit Billing > Invoices in your dashboard to view and download PDF copies of every past payment. You can also enable automatic PDF invoice emails to your finance address."
+  },
+  {
+    "id": "faq-09",
+    "category": "billing",
+    "question": "How do I update my credit card or payment method?",
+    "answer": "Open Billing > Payment Methods, click Add Card, and set the new card as your default. Future renewals will automatically bill the updated card."
+  },
+  {
+    "id": "faq-10",
+    "category": "billing",
+    "question": "Why did my subscription renewal payment fail?",
+    "answer": "Payments commonly fail due to an expired card, insufficient funds, or a bank fraud block on international charges. Update your card details or approve the charge with your bank and click Retry Payment."
+  },
+  {
+    "id": "faq-11",
+    "category": "billing",
+    "question": "How do I cancel my subscription before the next billing cycle?",
+    "answer": "Navigate to Billing > Plan and click Cancel Subscription at least 24 hours before your renewal date. Your paid features remain active until the end of the current period."
+  },
+  {
+    "id": "faq-12",
+    "category": "billing",
+    "question": "Can I switch between monthly and annual billing plans?",
+    "answer": "Yes, you can upgrade or downgrade anytime under Billing > Change Plan. Upgrades take effect immediately with prorated credit, while downgrades apply at your next renewal."
+  },
+  {
+    "id": "faq-13",
+    "category": "billing",
+    "question": "How do I add my VAT or tax ID to future invoices?",
+    "answer": "Enter your company name, billing address, and tax or VAT number under Billing > Tax Information. Newly generated invoices will include those details automatically."
+  },
+  {
+    "id": "faq-14",
+    "category": "technical",
+    "question": "The mobile app crashes on launch. How do I fix it?",
+    "answer": "Update the app to the latest version from the App Store or Google Play, then clear the app cache and restart your device. If crashes continue, share your OS version and device model with support."
+  },
+  {
+    "id": "faq-15",
+    "category": "technical",
+    "question": "Why is the dashboard loading slowly or showing a blank screen?",
+    "answer": "Try clearing your browser cache, disabling ad-blocker extensions for our domain, and refreshing the page. Check our status page if the issue affects multiple networks."
+  },
+  {
+    "id": "faq-16",
+    "category": "technical",
+    "question": "How do I fix a 500 Internal Server Error or 502 Bad Gateway?",
+    "answer": "5xx errors indicate a temporary server hiccup on our end. Wait a minute and refresh; if it persists for more than five minutes, send us the request timestamp and URL."
+  },
+  {
+    "id": "faq-17",
+    "category": "technical",
+    "question": "Why am I getting a 401 or 403 error on API requests?",
+    "answer": "Verify that your API key is active, included in the Authorization header, and has the required scope permissions. Expired or revoked tokens must be regenerated in Developer Settings."
+  },
+  {
+    "id": "faq-18",
+    "category": "technical",
+    "question": "Why are email notifications or webhooks not arriving?",
+    "answer": "Check your spam folder and verify that notifications are enabled under Settings > Notifications. For webhooks, confirm your endpoint returns a 200 OK status within 5 seconds."
+  },
+  {
+    "id": "faq-19",
+    "category": "technical",
+    "question": "Why does file upload or CSV export fail with a timeout?",
+    "answer": "Uploads are limited to 50 MB per file and large exports may time out if un-filtered. Split large files into smaller batches or apply a narrower date filter before exporting."
+  },
+  {
+    "id": "faq-20",
+    "category": "technical",
+    "question": "Data is not syncing between my desktop and mobile app.",
+    "answer": "Ensure both devices have a stable internet connection and are signed into the exact same account email. Pull down to force a manual refresh on mobile and reload the web tab."
+  },
+  {
+    "id": "faq-21",
+    "category": "shipping",
+    "question": "How do I track my order and get a tracking number?",
+    "answer": "Once your package ships, we email a tracking link to your order address. You can also view live carrier tracking inside My Orders."
+  },
+  {
+    "id": "faq-22",
+    "category": "shipping",
+    "question": "My order says delivered, but I have not received it.",
+    "answer": "Carriers sometimes mark parcels delivered a few hours early or leave them with a neighbor or building reception. If it has not appeared after 24 hours, contact us with your order number so we can open a carrier claim."
+  },
+  {
+    "id": "faq-23",
+    "category": "shipping",
+    "question": "Can I change my shipping address after placing an order?",
+    "answer": "We can update the delivery address as long as the order has not entered packing yet. Contact support immediately with your order number and the corrected address."
+  },
+  {
+    "id": "faq-24",
+    "category": "shipping",
+    "question": "Why is my package stuck in transit for several days?",
+    "answer": "Weather delays, customs inspections, or carrier sorting backlogs can pause tracking updates for 2–4 business days. If there is no movement after five business days, we will investigate with the courier."
+  },
+  {
+    "id": "faq-25",
+    "category": "shipping",
+    "question": "My shipment arrived damaged or missing items.",
+    "answer": "Take photos of the outer box, shipping label, and damaged or remaining contents within 48 hours of delivery. Send those photos with your order ID so we can dispatch a replacement right away."
+  },
+  {
+    "id": "faq-26",
+    "category": "shipping",
+    "question": "How long does standard vs express shipping take?",
+    "answer": "Standard shipping takes 4–7 business days within the continental region, while express shipping arrives in 1–2 business days. International deliveries typically take 7–14 business days depending on customs."
+  },
+  {
+    "id": "faq-27",
+    "category": "refund",
+    "question": "What is your refund policy and eligibility window?",
+    "answer": "Physical items may be returned in unused condition within 30 days of delivery for a full refund. Annual and monthly software plans are eligible for a full refund within 14 days of initial purchase."
+  },
+  {
+    "id": "faq-28",
+    "category": "refund",
+    "question": "How long does it take to receive my refund after approval?",
+    "answer": "Once we process your refund, funds typically appear on your original payment method within 5–10 business days. Bank processing times vary slightly by card issuer."
+  },
+  {
+    "id": "faq-29",
+    "category": "refund",
+    "question": "How do I return a defective or wrong item for a refund?",
+    "answer": "Open My Orders, select Request Return, and choose 'Defective' or 'Wrong Item' to generate a prepaid return shipping label. Your refund is issued as soon as the carrier scans the return parcel."
+  },
+  {
+    "id": "faq-30",
+    "category": "refund",
+    "question": "Can I get a refund if I forgot to cancel my auto-renewal?",
+    "answer": "If you contact us within 7 days of an unintended renewal and have not used the service since renewal, we can issue a one-time courtesy refund. Submit a ticket with the invoice number."
+  },
+  {
+    "id": "faq-31",
+    "category": "refund",
+    "question": "My refund status says processed, why is it not in my bank yet?",
+    "answer": "Card networks can take 3–7 business days to post a settled refund credit to your statement. If 10 business days have passed, ask your bank to trace the ARN reference number we provide."
+  },
+  {
+    "id": "faq-32",
+    "category": "general",
+    "question": "What are your customer support hours?",
+    "answer": "Live support is available Monday through Friday from 9:00 AM to 6:00 PM EST, with 24/7 monitoring for critical service outages. Tickets submitted after hours are answered the next business morning."
+  },
+  {
+    "id": "faq-33",
+    "category": "general",
+    "question": "Do you offer student, educator, or nonprofit discounts?",
+    "answer": "Yes, verified students, teachers, and registered nonprofits receive a 50% discount on annual plans. Apply by emailing a valid academic or nonprofit document from your institution address."
+  },
+  {
+    "id": "faq-34",
+    "category": "general",
+    "question": "Where can I find your privacy policy and security certifications?",
+    "answer": "Our Privacy Policy, GDPR Data Processing Addendum, and SOC 2 Type II overview are available in the Trust Center linked in the site footer. Enterprise customers can request the full audit report under NDA."
+  },
+  {
+    "id": "faq-35",
+    "category": "general",
+    "question": "Do you offer a free trial before purchasing?",
+    "answer": "Every new account includes a 14-day free trial with full access to core features and no credit card required upfront. You can upgrade to a paid plan whenever you are ready."
+  },
+  {
+    "id": "faq-36",
+    "category": "general",
+    "question": "How can I request a new product feature or leave feedback?",
+    "answer": "You can submit ideas and upvote existing suggestions on our public feedback board inside the Help menu. Our product team reviews top requests every sprint."
+  }
+]

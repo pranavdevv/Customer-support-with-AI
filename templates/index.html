@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Support Ticket Triage</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">AI</span>
+        <div>
+          <h1>Support Ticket Triage</h1>
+          <p class="subtitle">Intent classification, priority scoring &amp; hybrid FAQ retrieval</p>
+        </div>
+      </div>
+      <div class="stats-bar" id="stats-bar" aria-live="polite">
+        <span class="stat-pill">Loading stats...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="workspace-grid">
+      <!-- Left Column: New Ticket Form & Live Triage Prediction -->
+      <section class="panel" aria-labelledby="new-ticket-heading">
+        <div class="panel-header">
+          <h2 id="new-ticket-heading">New Ticket</h2>
+          <button type="button" class="btn-link" id="toggle-model-info">Model Info</button>
+        </div>
+
+        <form id="new-ticket-form" class="ticket-form">
+          <label for="ticket-subject">Subject</label>
+          <input
+            id="ticket-subject"
+            name="subject"
+            type="text"
+            placeholder="e.g., Charged twice for monthly subscription"
+            required
+          />
+
+          <label for="ticket-description">Description</label>
+          <textarea
+            id="ticket-description"
+            name="description"
+            rows="4"
+            placeholder="Describe the customer issue in detail..."
+            required
+          ></textarea>
+
+          <button type="submit" class="btn-primary" id="submit-ticket-btn">
+            Triage &amp; Create Ticket
+          </button>
+        </form>
+
+        <!-- Prediction Card shown after ticket creation -->
+        <div id="prediction-card" class="prediction-card hidden">
+          <div class="prediction-header">
+            <h3>Triage Result</h3>
+            <span id="pred-review-badge" class="badge badge-warn hidden">
+              Low confidence, please verify
+            </span>
+          </div>
+
+          <div class="prediction-metrics">
+            <div class="metric-block">
+              <span class="metric-label">Predicted Intent</span>
+              <div class="intent-row">
+                <span id="pred-intent" class="intent-tag"></span>
+                <span id="pred-confidence-text" class="confidence-text"></span>
+              </div>
+              <div class="confidence-bar-bg">
+                <div id="pred-confidence-bar" class="confidence-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="metric-block">
+              <span class="metric-label">Priority</span>
+              <div>
+                <span id="pred-priority" class="priority-badge"></span>
+              </div>
+              <ul id="pred-reasons" class="reasons-list"></ul>
+            </div>
+          </div>
+
+          <div class="suggestions-block">
+            <h4>Top 3 Suggested FAQ Answers</h4>
+            <div id="pred-suggestions" class="suggestions-list"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Model Info Card -->
+        <div id="model-info-card" class="model-info-card hidden">
+          <div class="prediction-header">
+            <h3>Intent Model Explainability</h3>
+            <span id="model-metrics-summary" class="confidence-text"></span>
+          </div>
+          <div id="model-top-terms" class="top-terms-grid"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Ticket Queue & Detail Panel -->
+      <section class="panel" aria-labelledby="tickets-heading">
+        <div class="panel-header">
+          <h2 id="tickets-heading">Ticket Queue</h2>
+          <div class="filters">
+            <select id="filter-intent" aria-label="Filter by intent">
+              <option value="">All Intents</option>
+              <option value="billing">billing</option>
+              <option value="technical">technical</option>
+              <option value="account">account</option>
+              <option value="shipping">shipping</option>
+              <option value="refund">refund</option>
+              <option value="general">general</option>
+            </select>
+            <select id="filter-priority" aria-label="Filter by priority">
+              <option value="">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ticket-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Intent</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-tbody">
+              <tr><td colspan="6" class="empty-cell">Loading tickets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detail Panel when a ticket row is clicked -->
+        <div id="ticket-detail" class="detail-panel hidden">
+          <div class="detail-header">
+            <div>
+              <span id="detail-id" class="detail-id"></span>
+              <h3 id="detail-subject"></h3>
+            </div>
+            <button type="button" class="btn-close" id="close-detail" aria-label="Close detail">&times;</button>
+          </div>
+
+          <p id="detail-description" class="detail-description"></p>
+
+          <div class="detail-meta">
+            <span id="detail-confidence" class="confidence-text"></span>
+            <span id="detail-review-badge" class="badge badge-warn hidden">Low confidence, please verify</span>
+            <span id="detail-reasons" class="confidence-text"></span>
+          </div>
+
+          <div class="override-controls">
+            <div class="control-group">
+              <label for="detail-status-select">Status</label>
+              <select id="detail-status-select">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="detail-intent-select">
+                Intent <span id="detail-intent-overridden" class="override-tag hidden">(overridden)</span>
+              </label>
+              <select id="detail-intent-select">
+                <option value="billing">billing</option>
+                <option value="technical">technical</option>
+                <option value="account">account</option>
+                <option value="shipping">shipping</option>
+                <option value="refund">refund</option>
+                <option value="general">general</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="detail-priority-select">
+                Priority <span id="detail-priority-overridden" class="override-tag hidden">(overridden)</span>
+              </label>
+              <select id="detail-priority-select">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="suggestions-block">
+            <h4>Suggested FAQ Answers</h4>
+            <div id="detail-suggestions" class="suggestions-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Direct FAQ Knowledge Base Search -->
+    <section class="panel faq-panel" aria-labelledby="faq-search-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="faq-search-heading">FAQ Knowledge Base Search</h2>
+          <p class="subtitle">Compare Keyword (BM25), Semantic (Embeddings), and Hybrid retrieval</p>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Search mode">
+          <button type="button" class="mode-btn" data-mode="keyword">Keyword</button>
+          <button type="button" class="mode-btn" data-mode="semantic">Semantic</button>
+          <button type="button" class="mode-btn active" data-mode="hybrid">Hybrid</button>
+        </div>
+      </div>
+
+      <form id="faq-search-form" class="search-form">
+        <input
+          id="faq-search-input"
+          type="text"
+          placeholder="Try: 'can't sign in' or '500 server error' or 'money back'..."
+        />
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+
+      <div id="faq-search-meta" class="search-meta"></div>
+      <div id="faq-search-results" class="faq-results-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

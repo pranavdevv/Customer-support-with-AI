@@ -1,0 +1,271 @@
+text,intent
+"I was charged twice for my subscription this month",billing
+"My credit card got billed $49 twice on Tuesday, please check invoice #8821",billing
+"Why did my monthly bill jump from $19 to $39 without notice?",billing
+"I need a PDF copy of my January and February invoices for accounting",billing
+"Payment failed when trying to renew my pro plan with my Visa card",billing
+"How do I update my billing address and add a VAT number to receipts?",billing
+"Your system keeps declining my Mastercard even though my bank approved it",billing
+"Can I switch from monthly billing to an annual invoice?",billing
+"I cancelled last week so why is there a pending charge on my statement?",billing
+"Please send all future receipts to finance@acme-corp.com",billing
+"Where do I download tax invoices for last year?",billing
+"My card expired and I need to update my payment method before renewal",billing
+"Why am I being charged an international transaction fee on my subscription?",billing
+"We added 3 seats and the prorated charge looks way too high",billing
+"I was billed for the enterprise tier instead of the starter plan",billing
+"Can we pay by ACH bank transfer or purchase order instead of credit card?",billing
+"Duplicate charge on my bank statement for order #44012 and #44013",billing
+"My invoice shows the wrong company name, can you regenerate it?",billing
+"Billing page says payment overdue even though I paid on the 1st",billing
+"How do I turn off auto-renew for my annual membership?",billing
+"I tried updating my debit card at https://example.com/pay and got charged $1 twice",billing
+"Why was I charged $15 for extra storage I never enabled?",billing
+"Need an itemized receipt showing GST for our expense report",billing
+"My corporate card was charged after we downgraded to the free tier",billing
+"Can you extend our invoice due date by 10 days?",billing
+"I got an email saying my payment failed, how do I retry?",billing
+"Why are there two separate charges from your company this morning?",billing
+"Wrong tax rate applied on invoice INV-9920 for California",billing
+"Can I split my subscription billing across two different cards?",billing
+"Please remove my old Amex from billing settings, it won't let me delete it",billing
+"Subscription renewal took money out of my account three days early",billing
+"Just wondering how prorated credits work when upgrading mid-cycle, no rush",billing
+"UNACCEPTABLE!! You double billed me $120 and overdrew my checking account!!!",billing
+"hey can u send me last months reciept plz",billing
+"Charge of $29.99 appeared on my Visa, what is this invoice for?",billing
+"Our finance team needs W-9 and updated billing statement",billing
+"I cannot find the Download Invoice button on the billing tab",billing
+"Charged for an order that never arrived on my statement",billing
+"Why did my promo code discount disappear on this month's bill?",billing
+"My subscription shows active but the billing status says unpaid",billing
+"Can I change the billing contact email on our team plan?",billing
+"Card declined error during checkout when upgrading workspace",billing
+"Is there a fee if I pay my annual invoice late by a few days?",billing
+"I see an unrecognized $9.99 charge from your service on my card",billing
+"Please pause my subscription billing for one month while we are offline",billing
+"App crashes every time I open the dashboard on Android",technical
+"Getting a 500 Internal Server Error whenever I try to export CSV reports",technical
+"The page freezes and turns completely white after I click Save",technical
+"My API requests are returning 401 unauthorized even with a fresh token",technical
+"Webhooks stopped firing to our endpoint since yesterday afternoon",technical
+"Desktop app won't sync changes made on my iPhone",technical
+"File upload fails at 90% with a network timeout error",technical
+"Search results in the app are super slow and take over 20 seconds to load",technical
+"Dark mode breaks the text contrast in the settings modal on Firefox",technical
+"Your mobile app keeps logging me out every 5 minutes on iOS 18",technical
+"Seeing CORS errors when calling the v2 API from our staging domain",technical
+"Data export is missing columns for custom fields created last week",technical
+"SSL certificate warning pops up when visiting https://app.example.com",technical
+"The notification bell spins forever and never loads alerts",technical
+"Audio playback stutters and drops out during video calls in Chrome",technical
+"Error code ERR_CONNECTION_RESET when downloading backup archive",technical
+"Two charts on the analytics screen show NaN instead of numbers",technical
+"Cannot upload PNG screenshots, it says unsupported file format",technical
+"Keyboard shortcuts stopped working after the latest update",technical
+"Calendar integration is duplicating every meeting twice",technical
+"URGENT system is completely down and our whole team is blocked!!!",technical
+"App crash when scrolling past 100 rows in the table view",technical
+"Email alerts for failed jobs are not being delivered to Slack or email",technical
+"Getting a 502 bad gateway error on the login screen right now",technical
+"The rich text editor deletes my bullet points when I paste from Word",technical
+"CPU usage spikes to 100% whenever the desktop client runs in background",technical
+"CSV import fails silently without showing which row has the syntax error",technical
+"Push notifications do not show up on Android even with permissions enabled",technical
+"Links inside automated emails redirect to a 404 page",technical
+"Database connector throws timeout after 30 seconds on valid SQL query",technical
+"Screen freezes when resizing the browser window on Safari",technical
+"Cant click the submit button on mobile portrait mode, its cut off",technical
+"GraphQL endpoint returns null for user metadata since this morning",technical
+"Why is the dashboard laggy when more than 3 people edit together?",technical
+"Images fail to render in PDF export, showing broken icon placeholders",technical
+"My webhook signature verification keeps failing with invalid HMAC",technical
+"Auto-save stopped working and I lost an hour of work!!!",technical
+"Browser console shows Uncaught TypeError cannot read properties of undefined",technical
+"SSO SAML callback URL throws invalid assertion error",technical
+"The app won't open on Windows 11, just shows a spinning circle",technical
+"Dark theme toggle resets back to light mode every refresh",technical
+"Data loss in my project folder after yesterday's sync glitch",technical
+"Just wondering if you are aware of the slow loading times on Safari today",technical
+"Integration with Zapier disconnected and refuses to re-authenticate",technical
+"Report PDF fails to generate when filter has more than 500 items",technical
+"How do I change the email address on my account?",account
+"I forgot my password and the reset link expired before I clicked it",account
+"Cannot login because my 2FA authenticator app is on my old broken phone",account
+"My account got locked after too many wrong password attempts",account
+"How do I permanently delete my user account and all personal data?",account
+"Need to transfer workspace ownership to another admin on our team",account
+"I never received the verification email to activate my new account",account
+"How do I enable two-factor authentication for extra security?",account
+"Please merge my two duplicate accounts under john.doe@example.com",account
+"Can I change my username without losing my project history?",account
+"How do I invite a new teammate and give them editor permissions?",account
+"Someone else might have accessed my account, how do I log out all devices?",account
+"I signed up with Google SSO and now want to set a regular password",account
+"My profile picture won't update even after saving changes",account
+"Where do I revoke an old teammate's access to our workspace?",account
+"I cannot access my account because the old work email was deactivated",account
+"Reset password email is not arriving in my inbox or spam folder",account
+"How do I update my phone number for SMS login codes?",account
+"Why does it say my account is suspended when I log in?",account
+"Can I switch my account role from Viewer to Administrator?",account
+"Forgot my username and password, only have my recovery email",account
+"Two-factor code keeps saying invalid even though I typed it correctly",account
+"How do I deactivate my profile temporarily without deleting data?",account
+"Need to change the primary admin email for our organization",account
+"Locked out of my account right before a deadline, please help ASAP!",account
+"How do I link my GitHub account to my existing profile?",account
+"Can I export a copy of all my account data under GDPR?",account
+"My login session keeps expiring and asking me to sign in again",account
+"I accidentally deleted a user from our team, can you restore their account?",account
+"How do I update my timezone and language preferences in account settings?",account
+"Cant sign in!! Keeps saying incorrect password even after I reset it twice",account
+"Is there a way to enforce SSO login for everyone in our company?",account
+"Please unlock my account, I accidentally entered my old password 5 times",account
+"How do I change my display name shown on comments?",account
+"I want to opt out of marketing emails in my account preferences",account
+"My backup recovery codes for 2FA are lost, how can I regain access?",account
+"Why can't I invite more users? It says seat limit reached",account
+"Email verification link says token already used when I click it",account
+"How do I set up role-based permissions for contractors?",account
+"Need to update my legal name on my verified account profile",account
+"Account login page says user not found for sara@company.org",account
+"How do I disconnect my Slack profile from my user account?",account
+"When you get a chance, could you update my account email to new@mail.com?",account
+"Security alert: unrecognized login from another country on my account!",account
+"How do I reset my password if I no longer have access to that inbox?",account
+"My order says delivered but I never got it",shipping
+"Where is my package? Tracking hasn't updated in 5 days",shipping
+"Order #78421 arrived with a crushed box and broken item inside",shipping
+"Can I change my delivery address before my order ships?",shipping
+"I only received 2 of the 4 items in my shipment",shipping
+"How do I find the tracking number for order ORD-55210?",shipping
+"My parcel was marked delivered at 3pm but nothing is at my front door",shipping
+"Carrier says address incomplete and returning package to sender",shipping
+"When will my express shipping order arrive? Paid extra for 2-day delivery",shipping
+"The tracking link shows label created for 4 days with no pickup scan",shipping
+"My shipment is stuck in customs clearance, do I need to pay anything?",shipping
+"Wrong item was delivered in my package, I ordered the blue version",shipping
+"Do you ship internationally to Australia and how long does it take?",shipping
+"Package was left in the rain by courier and water damaged the contents",shipping
+"Can you hold my shipment at a local pickup locker instead of home delivery?",shipping
+"Why did my single order get split into two separate tracking numbers?",shipping
+"Delivery driver left my parcel at the wrong apartment building",shipping
+"Estimated delivery date passed three days ago and still no package",shipping
+"Need to upgrade shipping speed to overnight for order #99102",shipping
+"Is signature required upon delivery for high-value orders?",shipping
+"My tracking number says invalid on the FedEx website",shipping
+"Order #31204 has been sitting in Memphis hub since Monday",shipping
+"Can I combine two orders into one shipment to save on shipping?",shipping
+"Delivered to front porch photo shows someone else's house!!",shipping
+"Missing accessories from the box, only the main unit was shipped",shipping
+"How much does standard ground shipping cost for orders under $50?",shipping
+"Courier attempted delivery while I was out, how do I reschedule?",shipping
+"Ordered 10 days ago and status is still Processing, not shipped yet",shipping
+"Package arrived opened and empty, looks like it was tampered with",shipping
+"Can you ship to a PO Box or APO military address?",shipping
+"My parcel was returned to your warehouse, can you re-ship it?",shipping
+"Just wondering how long standard shipping usually takes to Canada, no rush",shipping
+"The shipping label has a typo in my street number, please fix immediately",shipping
+"Tracking says out for delivery since 8am yesterday and never showed up",shipping
+"One box from my multi-box delivery is missing",shipping
+"Do you offer same-day courier delivery in New York?",shipping
+"My order never arrived and it has been two weeks past the window",shipping
+"Got someone else's order in my box with their packing slip",shipping
+"Why is express shipping unavailable for my zip code?",shipping
+"Can I delay shipping until next Monday while I am out of town?",shipping
+"Parcel damaged in transit according to carrier tracking status",shipping
+"Where do I check live delivery updates for my shipment?",shipping
+"Package still says awaiting carrier pickup after 72 hours",shipping
+"Charged for express delivery but it shipped via slow ground mail",shipping
+"No tracking email received for order #66512 placed three days ago",shipping
+"I want my money back, the product is defective",refund
+"How long does it take for a refund to appear on my credit card?",refund
+"I returned my item last week and still haven't received my refund",refund
+"Can I get a full refund because I forgot to cancel my auto-renewal today?",refund
+"The item stopped working after 2 days, I would like to return it for a refund",refund
+"Please process a refund for order #55190, it was not as described",refund
+"My refund says completed in your portal but nothing is in my bank account",refund
+"What is your return policy and how many days do I have for a refund?",refund
+"I accidentally bought the wrong plan twice, can you refund the extra one?",refund
+"How do I print a prepaid return label to get my money back?",refund
+"I cancelled within the 14-day guarantee period, please issue my refund",refund
+"Only got a partial refund instead of the full amount I paid",refund
+"Do you charge a restocking fee when returning unopened items?",refund
+"Can I get store credit or a refund to my original payment method?",refund
+"I want to cancel my order and get a refund before it ships",refund
+"Refund was approved 12 business days ago and still has not cleared",refund
+"The software doesn't fit our needs, requesting a refund under the trial policy",refund
+"Returned package was delivered to your warehouse 5 days ago, where is my money?",refund
+"Can I get a refund on a gift card purchase?",refund
+"I want my money back!! Terrible quality and completely unusable!!!",refund
+"Why was my refund rejected when I returned the item within 30 days?",refund
+"Please refund the difference since the price dropped right after I bought it",refund
+"Need an ARN reference number to trace my missing refund with my bank",refund
+"The replacement didn't work either, I just want a full refund now",refund
+"How do I start a return and refund request for a damaged gift?",refund
+"I was charged after cancelling my trial, please refund $29 immediately",refund
+"Can I return just one item from a bundle for a partial refund?",refund
+"Refund went to an old closed debit card, how do I get the money?",refund
+"Is shipping cost refunded if the product arrived faulty?",refund
+"I ordered by mistake five minutes ago, please cancel and refund",refund
+"Your support promised a refund last Friday and I still see nothing",refund
+"Can I get a refund for unused months left on my annual subscription?",refund
+"Where can I check the status of my pending return and refund?",refund
+"Product arrived broken, don't want a replacement, just refund me",refund
+"I never authorized this renewal charge, I demand a refund ASAP",refund
+"How do I cancel a return request if I decided to keep the item?",refund
+"My refund amount is missing the sales tax I originally paid",refund
+"Got charged for a damaged order that I am sending back for a refund",refund
+"Do digital downloads qualify for a refund if I haven't downloaded them?",refund
+"When you get a chance, could you check on my refund status for order #12904?",refund
+"The sweater shrank badly on first wash, requesting a return and refund",refund
+"Can you refund to PayPal instead of the original card?",refund
+"Received wrong size, returning it for a full refund please",refund
+"Why did my refund take out $10 for return shipping?",refund
+"Still waiting on my money back from return RMA-4410",refund
+"Do you have a student discount?",general
+"What are your customer support hours and phone number?",general
+"Do you offer a 14-day free trial before I enter credit card details?",general
+"Where can I read your privacy policy and GDPR compliance docs?",general
+"Can I suggest a new feature for your roadmap?",general
+"Do you have discounts for registered non-profit organizations?",general
+"Are you SOC 2 Type II certified for enterprise security?",general
+"What is the difference between the Pro and Business plans?",general
+"Do you have an affiliate or referral partner program?",general
+"Just wondering about your opening hours over the holidays, no rush",general
+"Where can I find video tutorials or documentation to get started?",general
+"Are you hiring for remote engineering or support roles?",general
+"Do you offer live onboarding training for teams of 20+ people?",general
+"How can I contact your sales team for a custom enterprise quote?",general
+"Is your platform available in Spanish or French?",general
+"Where is your company headquartered and do you have EU data centers?",general
+"Can I schedule a 15-minute product demo next week?",general
+"Do you have a public status page to check uptime history?",general
+"What browsers and operating systems do you officially support?",general
+"Are there any upcoming webinars for new users?",general
+"How do I sign up for your product updates newsletter?",general
+"Do you offer volume discounts if we purchase 100 licenses?",general
+"Where can I find your terms of service agreement?",general
+"Can I use your service for personal freelance projects or only companies?",general
+"Do you have a community forum or Discord server for users?",general
+"What accessibility standards like WCAG do you support?",general
+"Is there a mobile app for both iOS and Android?",general
+"How long have you been in business and who uses your product?",general
+"Can we sign a custom NDA before sharing our project requirements?",general
+"Where do I submit feedback about the new user interface?",general
+"Do you integrate with Google Workspace and Microsoft 365?",general
+"Are there limits on how many projects I can create on the free plan?",general
+"Just curious if you plan to launch an iPad app soon, no rush",general
+"How can press or media reach out for an interview or press kit?",general
+"Do you have an API and developer documentation I can browse?",general
+"What happens to my data if I decide not to upgrade after the trial?",general
+"Can I get a copy of your HIPAA BAA for healthcare compliance?",general
+"Do you offer gift cards or prepaid vouchers for memberships?",general
+"Where can I see a changelog of recent product releases?",general
+"Is live chat support available on weekends?",general
+"How do I become a certified partner or reseller?",general
+"Can you tell me more about your uptime SLA for enterprise?",general
+"Does the free plan include email support or only community help?",general
+"Thank you for the great product! Just wanted to share positive feedback",general
+"Where can I find case studies from similar retail companies?",general
