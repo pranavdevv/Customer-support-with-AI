@@ -106,6 +106,25 @@ def init_db(db_path: Path | str = DEFAULT_DB_PATH) -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS reply_drafts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+                status TEXT NOT NULL,
+                reply TEXT,
+                citations TEXT,
+                source_ids TEXT,
+                mode TEXT,
+                model TEXT,
+                reason TEXT,
+                warning TEXT,
+                outcome TEXT DEFAULT 'pending',
+                final_reply TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
         conn.commit()
 
 
@@ -260,6 +279,108 @@ def get_stats(db_path: Path | str = DEFAULT_DB_PATH) -> dict[str, Any]:
         "by_priority": by_priority,
         "by_status": by_status,
     }
+
+
+VALID_DRAFT_OUTCOMES = ("sent", "discarded")
+
+
+def _draft_row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
+    """Convert a reply_drafts row into a JSON-serializable dict."""
+
+    def _load(raw: str | None) -> list[Any]:
+        try:
+            return json.loads(raw) if raw else []
+        except json.JSONDecodeError:
+            return []
+
+    return {
+        "id": row["id"],
+        "ticket_id": row["ticket_id"],
+        "status": row["status"],
+        "reply": row["reply"] or "",
+        "citations": _load(row["citations"]),
+        "source_ids": _load(row["source_ids"]),
+        "mode": row["mode"],
+        "model": row["model"],
+        "reason": row["reason"] or "",
+        "warning": row["warning"] or "",
+        "outcome": row["outcome"],
+        "final_reply": row["final_reply"],
+        "created_at": row["created_at"],
+    }
+
+
+def create_draft(
+    ticket_id: int, draft: dict[str, Any], db_path: Path | str = DEFAULT_DB_PATH
+) -> dict[str, Any]:
+    """Store a generated reply draft (output of triage.rag.draft_reply)."""
+    with _get_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO reply_drafts (
+                ticket_id, status, reply, citations, source_ids, mode, model, reason, warning
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                ticket_id,
+                draft["status"],
+                draft.get("reply", ""),
+                json.dumps(draft.get("citations", [])),
+                json.dumps([s["id"] for s in draft.get("sources", [])]),
+                draft.get("mode"),
+                draft.get("model"),
+                draft.get("reason", ""),
+                draft.get("warning", ""),
+            ),
+        )
+        conn.commit()
+        row = conn.execute(
+            "SELECT * FROM reply_drafts WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone()
+    return _draft_row_to_dict(row)
+
+
+def get_latest_draft(
+    ticket_id: int, db_path: Path | str = DEFAULT_DB_PATH
+) -> dict[str, Any] | None:
+    """Return the most recent reply draft for a ticket, or None."""
+    with _get_connection(db_path) as conn:
+        row = conn.execute(
+            "SELECT * FROM reply_drafts WHERE ticket_id = ? ORDER BY id DESC LIMIT 1",
+            (ticket_id,),
+        ).fetchone()
+    return _draft_row_to_dict(row) if row is not None else None
+
+
+def update_draft_outcome(
+    draft_id: int,
+    outcome: str,
+    final_reply: str | None = None,
+    db_path: Path | str = DEFAULT_DB_PATH,
+) -> dict[str, Any] | None:
+    """Record what the agent did with a draft.
+
+    'sent' with a final_reply that differs from the draft is stored as 'edited', so
+    acceptance rate and edit rate can be measured later.
+    """
+    with _get_connection(db_path) as conn:
+        row = conn.execute("SELECT * FROM reply_drafts WHERE id = ?", (draft_id,)).fetchone()
+        if row is None:
+            return None
+        stored_outcome = outcome
+        if outcome == "sent":
+            final = (final_reply if final_reply is not None else row["reply"] or "").strip()
+            stored_outcome = "sent" if final == (row["reply"] or "").strip() else "edited"
+        else:
+            final = None
+        conn.execute(
+            "UPDATE reply_drafts SET outcome = ?, final_reply = ? WHERE id = ?",
+            (stored_outcome, final, draft_id),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM reply_drafts WHERE id = ?", (draft_id,)).fetchone()
+    return _draft_row_to_dict(row)
 
 
 def seed_if_empty(

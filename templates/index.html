@@ -200,6 +200,24 @@
             </div>
           </div>
 
+          <div class="draft-block">
+            <div class="draft-header">
+              <h4>AI Reply Draft <span class="draft-sub">grounded in the FAQ knowledge base</span></h4>
+              <button type="button" class="btn-link" id="draft-generate-btn">Draft reply</button>
+            </div>
+            <div id="draft-body" class="hidden">
+              <div id="draft-meta" class="draft-meta"></div>
+              <div id="draft-notice" class="draft-notice hidden"></div>
+              <textarea id="draft-text" class="draft-text" rows="9" aria-label="Reply draft"></textarea>
+              <div id="draft-citations" class="draft-citations"></div>
+              <div id="draft-actions" class="draft-actions">
+                <button type="button" class="btn-primary" id="draft-send-btn">Mark as sent</button>
+                <button type="button" class="btn-link" id="draft-discard-btn">Discard</button>
+                <span id="draft-outcome" class="confidence-text"></span>
+              </div>
+            </div>
+          </div>
+
           <div class="suggestions-block">
             <h4>Suggested FAQ Answers</h4>
             <div id="detail-suggestions" class="suggestions-list"></div>

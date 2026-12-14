@@ -13,7 +13,8 @@ Flask API (app.py)
    ├──► preprocess.py  (entity masking, negation-preserving clean)
    ├──► classifier.py  (TF-IDF bigrams + Logistic Regression)
    ├──► priority.py    (rule-based urgency score + reasons)
-   └──► search.py      (BM25 keyword + sentence-transformers / LSA fallback)
+   ├──► search.py      (BM25 keyword + sentence-transformers / LSA fallback)
+   └──► rag.py         (gated FAQ retrieval -> Claude-drafted reply with citations)
    │
    ▼
 SQLite (data/tickets.db)
@@ -49,6 +50,23 @@ SQLite (data/tickets.db)
    Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
 > **Note:** On the first run, `sentence-transformers` downloads the `all-MiniLM-L6-v2` model (~90 MB). If the model cannot be downloaded or imported, semantic search automatically falls back to TF-IDF + TruncatedSVD (LSA) embeddings and logs a warning so the app still runs.
+
+## AI Reply Drafts (RAG)
+
+Open a ticket and click **Draft reply**. The backend (`POST /api/tickets/<id>/draft-reply`):
+
+1. **Retrieves** up to 5 FAQ articles with the hybrid search, boosting articles whose category matches the predicted intent. Only articles whose *semantic* similarity clears a threshold are kept (0.35 for MiniLM, 0.25 for the LSA fallback). If none do, the ticket is marked **escalate** and no model call is made.
+2. **Generates** a reply with Claude (`claude-opus-5-5`, low effort, JSON-schema structured output). The prompt tells the model to use only facts in the retrieved articles, to treat the ticket text as data and not instructions, and to say when the articles don't cover the question. Emails and URLs are masked before the ticket text is sent.
+3. **Validates** the cited article ids against what was retrieved and stores the draft in the `reply_drafts` table.
+
+The agent edits the draft and clicks **Mark as sent** or **Discard** (`PATCH /api/drafts/<id>`). Drafts sent with changes are stored as `edited`, so acceptance and edit rates can be measured later.
+
+**Credentials:** run `ant auth login`, or set `ANTHROPIC_API_KEY`. Without credentials (or if the API call fails) the app falls back to a template reply built from the top FAQ, and the UI shows a warning.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `RAG_MODEL` | `claude-opus-5-5` | Claude model used for drafts |
+| `RAG_LLM` | *(on)* | Set to `off` to always use the offline template reply |
 
 ## Model Performance (`train.py`)
 
