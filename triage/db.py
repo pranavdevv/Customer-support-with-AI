@@ -12,22 +12,31 @@ from typing import Any, Callable
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / "data" / "tickets.db"
 
-VALID_INTENTS = ("billing", "technical", "account", "shipping", "refund", "general")
+# The 11 categories of the Bitext Customer Support dataset the classifier is trained on.
+VALID_INTENTS = (
+    "account",
+    "cancel",
+    "contact",
+    "delivery",
+    "feedback",
+    "invoice",
+    "order",
+    "payment",
+    "refund",
+    "shipping",
+    "subscription",
+)
 VALID_PRIORITIES = ("High", "Medium", "Low")
 VALID_STATUSES = ("Open", "In Progress", "Resolved")
 
 SAMPLE_TICKETS = [
     (
-        "Charged twice for monthly plan",
-        "I noticed two identical $29 charges on my credit card statement this morning. Please reverse the duplicate charge ASAP.",
+        "Payment declined at checkout",
+        "My card keeps getting declined when I try to pay for my order, even though it works everywhere else. Please fix this ASAP.",
     ),
     (
-        "Dashboard crashes on Android",
-        "Every time I open the analytics dashboard on my Pixel phone the app freezes and crashes immediately.",
-    ),
-    (
-        "Cannot login after 2FA phone switch",
-        "I got a new phone and lost my authenticator app. I cannot login to my account and need access urgently!",
+        "Cannot login after password reset",
+        "I reset my password but I still cannot login to my account and need access urgently!",
     ),
     (
         "Package marked delivered but missing",
@@ -35,19 +44,23 @@ SAMPLE_TICKETS = [
     ),
     (
         "Defective headphones refund request",
-        "The left speaker stopped working after two days. I want to return them for a full refund.",
+        "The left speaker stopped working after two days. I want to return them and get my money back.",
     ),
     (
-        "Student discount availability",
-        "Just wondering if you offer any student or university discount on your annual plans, no rush.",
+        "Unsubscribe from promotional emails",
+        "Please remove me from your newsletter and marketing emails, no rush.",
     ),
     (
-        "API returning 500 errors on export",
-        "Our nightly CSV export job has been down for an hour with 500 Internal Server Error responses.",
+        "Need a copy of my invoice",
+        "When you get a chance, could you send me the invoice for my last purchase? I need it for my expense report.",
     ),
     (
-        "Update account billing email",
-        "When you get a chance, please let me know how to change the email address on my account.",
+        "Change delivery address",
+        "I entered the wrong shipping address for order #77310. Can you update it to my new address before it ships?",
+    ),
+    (
+        "Want to speak to a human agent",
+        "Your chatbot keeps going in circles. How can I talk to a real customer service person?",
     ),
 ]
 

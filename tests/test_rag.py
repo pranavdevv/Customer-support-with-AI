@@ -44,7 +44,7 @@ PASSWORD_TICKET = {
 OFF_TOPIC_TICKET = {
     "subject": "Pizza",
     "description": "Can you recommend a good pizza recipe for tonight?",
-    "intent": "general",
+    "intent": "contact",
     "priority": "Low",
 }
 

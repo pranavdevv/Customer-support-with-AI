@@ -1,0 +1,45 @@
+text,category
+"Hi, I can't remember the password for my account and the reset link isn't working. Can you help me get back in?",account
+"I'd like to close my account permanently and have my data removed.",account
+"I signed up last week but never got the confirmation email, so I can't finish registering.",account
+"How do I change the name and phone number on my profile?",account
+"What fee will I be charged if I cancel my plan before the contract ends?",cancel
+"Is there a penalty for terminating my contract early?",cancel
+"Before I cancel, I want to know if there's an early cancellation charge.",cancel
+"How much does it cost to end my subscription early?",cancel
+"I need to speak to an actual human, the chatbot keeps going in circles.",contact
+"What's your customer service phone number and what hours are you open?",contact
+"Is there an email address I can use to reach your support team?",contact
+"Please connect me with a live agent about my problem.",contact
+"How long does standard delivery usually take to reach Canada?",delivery
+"Do you offer express or next-day shipping options?",delivery
+"What delivery methods are available for my area?",delivery
+"When can I expect items to arrive if I order today?",delivery
+"Your support has been terrible and I want to file a formal complaint.",feedback
+"I'd like to leave a review about how great your service was last week.",feedback
+"The agent I spoke with was rude and dismissive. This is unacceptable.",feedback
+"Where can I submit feedback about my experience with your company?",feedback
+"Can you send me a copy of the invoice for my order from March?",invoice
+"I need the bill for my last purchase for my company's expense report.",invoice
+"Where can I find my invoices in my account?",invoice
+"The invoice I received shows the wrong company name, can I get a corrected one?",invoice
+"I placed an order on Monday and want to cancel it before it ships.",order
+"Can I add another item to the order I just placed?",order
+"Where is my order? The tracking page hasn't updated in five days.",order
+"I want to buy two more units of the same product, how do I order them?",order
+"My card was charged twice for the same purchase, please fix this.",payment
+"Do you accept PayPal or Apple Pay?",payment
+"My payment keeps getting declined at checkout even though my card works elsewhere.",payment
+"Which payment methods can I use to pay for my order?",payment
+"The headphones I received are broken and I want my money back.",refund
+"It's been two weeks since you approved my refund and I still haven't received it.",refund
+"What is your return and refund policy for opened items?",refund
+"Am I eligible for a refund if the product arrived late?",refund
+"I moved recently, how do I update the shipping address on my account?",shipping
+"I entered the wrong delivery address for my order, can it be changed?",shipping
+"How do I add a new shipping address to my profile?",shipping
+"Please send my package to my office address instead of my home.",shipping
+"Please unsubscribe me from your marketing emails.",subscription
+"How do I sign up for your newsletter to get discount codes?",subscription
+"I keep getting promotional emails even though I opted out.",subscription
+"I want to subscribe to your weekly updates.",subscription

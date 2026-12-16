@@ -8,3 +8,6 @@ venv/
 
 # Test / tooling caches
 .pytest_cache/
+
+# Downloaded training data (train.py fetches it)
+data/bitext/

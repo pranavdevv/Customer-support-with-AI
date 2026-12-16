@@ -23,6 +23,9 @@ URGENT_PHRASES = (
 
 ANGER_WORDS = ("worst", "terrible", "unacceptable")
 
+# Intents where a problem means money is stuck or lost, so they get a priority bump.
+MONEY_INTENTS = ("payment", "refund")
+
 LOW_IMPACT_PHRASES = (
     "just wondering",
     "when you get a chance",
@@ -56,7 +59,7 @@ def score_priority(text: str, intent: str = "") -> dict[str, Any]:
             score += 3
             reasons.append(f"urgent keyword: '{phrase}'")
 
-    if intent in ("technical", "billing"):
+    if intent in MONEY_INTENTS:
         score += 2
         reasons.append(f"intent={intent}")
 

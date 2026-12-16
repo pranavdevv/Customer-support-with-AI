@@ -23,9 +23,9 @@ def test_clean_replaces_entities_and_keeps_negation():
     assert "not" in cleaned.split()
 
 
-def test_classifier_predicts_billing():
-    intent, confidence = predict("I was charged twice on my card")
-    assert intent == "billing"
+def test_classifier_predicts_payment():
+    intent, confidence = predict("My payment was declined at checkout")
+    assert intent == "payment"
     assert 0.0 < confidence <= 1.0
 
 
@@ -70,14 +70,14 @@ def test_ticket_lifecycle_and_api_endpoints(client):
     create_resp = client.post(
         "/api/tickets",
         json={
-            "subject": "Double charge on Visa",
-            "description": "I was charged twice on my subscription this month, urgent!",
+            "subject": "Payment failing",
+            "description": "My payment keeps getting declined at checkout, urgent!",
         },
     )
     assert create_resp.status_code == 201
     created = create_resp.get_json()
     ticket_id = created["ticket"]["id"]
-    assert created["ticket"]["intent"] == "billing"
+    assert created["ticket"]["intent"] == "payment"
     assert created["ticket"]["priority"] == "High"
     assert len(created["suggestions"]) == 3
 
@@ -102,3 +102,12 @@ def test_ticket_lifecycle_and_api_endpoints(client):
         client.post("/api/classify", json={"text": "App crashes on Android"}).status_code
         == 200
     )
+
+
+def test_intents_match_trained_model():
+    """The app's intent list must match the classes the saved model predicts."""
+    from triage.classifier import load_model
+    from triage.db import VALID_INTENTS
+
+    assert sorted(load_model()["pipeline"].classes_) == sorted(VALID_INTENTS)
+
