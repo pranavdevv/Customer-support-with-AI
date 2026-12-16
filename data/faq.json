@@ -37,43 +37,43 @@
   },
   {
     "id": "faq-07",
-    "category": "billing",
+    "category": "payment",
     "question": "Why was I charged twice for my subscription?",
     "answer": "Duplicate charges usually happen when a payment attempt is retried or two accounts share the same card. Check your billing history for two invoice IDs and send both to us so we can reverse the duplicate charge."
   },
   {
     "id": "faq-08",
-    "category": "billing",
+    "category": "invoice",
     "question": "How do I download my monthly invoices and receipts?",
     "answer": "Visit Billing > Invoices in your dashboard to view and download PDF copies of every past payment. You can also enable automatic PDF invoice emails to your finance address."
   },
   {
     "id": "faq-09",
-    "category": "billing",
+    "category": "payment",
     "question": "How do I update my credit card or payment method?",
     "answer": "Open Billing > Payment Methods, click Add Card, and set the new card as your default. Future renewals will automatically bill the updated card."
   },
   {
     "id": "faq-10",
-    "category": "billing",
+    "category": "payment",
     "question": "Why did my subscription renewal payment fail?",
     "answer": "Payments commonly fail due to an expired card, insufficient funds, or a bank fraud block on international charges. Update your card details or approve the charge with your bank and click Retry Payment."
   },
   {
     "id": "faq-11",
-    "category": "billing",
+    "category": "cancel",
     "question": "How do I cancel my subscription before the next billing cycle?",
     "answer": "Navigate to Billing > Plan and click Cancel Subscription at least 24 hours before your renewal date. Your paid features remain active until the end of the current period."
   },
   {
     "id": "faq-12",
-    "category": "billing",
+    "category": "payment",
     "question": "Can I switch between monthly and annual billing plans?",
     "answer": "Yes, you can upgrade or downgrade anytime under Billing > Change Plan. Upgrades take effect immediately with prorated credit, while downgrades apply at your next renewal."
   },
   {
     "id": "faq-13",
-    "category": "billing",
+    "category": "invoice",
     "question": "How do I add my VAT or tax ID to future invoices?",
     "answer": "Enter your company name, billing address, and tax or VAT number under Billing > Tax Information. Newly generated invoices will include those details automatically."
   },
@@ -121,13 +121,13 @@
   },
   {
     "id": "faq-21",
-    "category": "shipping",
+    "category": "order",
     "question": "How do I track my order and get a tracking number?",
     "answer": "Once your package ships, we email a tracking link to your order address. You can also view live carrier tracking inside My Orders."
   },
   {
     "id": "faq-22",
-    "category": "shipping",
+    "category": "order",
     "question": "My order says delivered, but I have not received it.",
     "answer": "Carriers sometimes mark parcels delivered a few hours early or leave them with a neighbor or building reception. If it has not appeared after 24 hours, contact us with your order number so we can open a carrier claim."
   },
@@ -139,19 +139,19 @@
   },
   {
     "id": "faq-24",
-    "category": "shipping",
+    "category": "order",
     "question": "Why is my package stuck in transit for several days?",
     "answer": "Weather delays, customs inspections, or carrier sorting backlogs can pause tracking updates for 2–4 business days. If there is no movement after five business days, we will investigate with the courier."
   },
   {
     "id": "faq-25",
-    "category": "shipping",
+    "category": "order",
     "question": "My shipment arrived damaged or missing items.",
     "answer": "Take photos of the outer box, shipping label, and damaged or remaining contents within 48 hours of delivery. Send those photos with your order ID so we can dispatch a replacement right away."
   },
   {
     "id": "faq-26",
-    "category": "shipping",
+    "category": "delivery",
     "question": "How long does standard vs express shipping take?",
     "answer": "Standard shipping takes 4–7 business days within the continental region, while express shipping arrives in 1–2 business days. International deliveries typically take 7–14 business days depending on customs."
   },
@@ -187,7 +187,7 @@
   },
   {
     "id": "faq-32",
-    "category": "general",
+    "category": "contact",
     "question": "What are your customer support hours?",
     "answer": "Live support is available Monday through Friday from 9:00 AM to 6:00 PM EST, with 24/7 monitoring for critical service outages. Tickets submitted after hours are answered the next business morning."
   },
@@ -211,7 +211,7 @@
   },
   {
     "id": "faq-36",
-    "category": "general",
+    "category": "feedback",
     "question": "How can I request a new product feature or leave feedback?",
     "answer": "You can submit ideas and upvote existing suggestions on our public feedback board inside the Help menu. Our product team reviews top requests every sprint."
   }

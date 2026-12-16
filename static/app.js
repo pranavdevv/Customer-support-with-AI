@@ -3,6 +3,8 @@
 const state = {
   tickets: [],
   selectedTicketId: null,
+  draft: null,
+  draftTicketId: null,
   searchMode: "hybrid",
 };
 
@@ -42,6 +44,16 @@ const els = {
   detailIntentOverridden: document.getElementById("detail-intent-overridden"),
   detailPriorityOverridden: document.getElementById("detail-priority-overridden"),
   detailSuggestions: document.getElementById("detail-suggestions"),
+  draftGenerateBtn: document.getElementById("draft-generate-btn"),
+  draftBody: document.getElementById("draft-body"),
+  draftMeta: document.getElementById("draft-meta"),
+  draftNotice: document.getElementById("draft-notice"),
+  draftText: document.getElementById("draft-text"),
+  draftCitations: document.getElementById("draft-citations"),
+  draftActions: document.getElementById("draft-actions"),
+  draftSendBtn: document.getElementById("draft-send-btn"),
+  draftDiscardBtn: document.getElementById("draft-discard-btn"),
+  draftOutcome: document.getElementById("draft-outcome"),
   faqSearchForm: document.getElementById("faq-search-form"),
   faqSearchInput: document.getElementById("faq-search-input"),
   faqSearchMeta: document.getElementById("faq-search-meta"),
@@ -208,11 +220,106 @@ async function openTicketDetail(ticketId) {
   els.detailPriorityOverridden.classList.toggle("hidden", !ticket.priority_overridden);
 
   els.ticketDetail.classList.remove("hidden");
+  // Only reload the draft when switching tickets, so status/intent edits don't wipe
+  // text the agent is editing.
+  if (state.draftTicketId !== ticketId) {
+    loadDraft(ticketId);
+  }
   els.detailSuggestions.innerHTML = `<div class="faq-item"><p>Loading suggestions...</p></div>`;
 
   try {
     const data = await apiFetch(`/api/tickets/${ticketId}/suggestions`);
     renderSuggestions(els.detailSuggestions, data.suggestions);
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+const OUTCOME_LABELS = {
+  sent: "Sent as drafted",
+  edited: "Sent after edits",
+  discarded: "Discarded",
+};
+
+function renderDraft(draft) {
+  state.draft = draft;
+  if (!draft) {
+    els.draftBody.classList.add("hidden");
+    els.draftGenerateBtn.textContent = "Draft reply";
+    return;
+  }
+  els.draftBody.classList.remove("hidden");
+  els.draftGenerateBtn.textContent = "Regenerate";
+
+  const source = draft.mode === "claude"
+    ? `Claude (${draft.model || "model"})`
+    : draft.mode === "template" ? "Offline template" : "No model call";
+  els.draftMeta.textContent = `Draft #${draft.id} | ${source} | ${draft.created_at} UTC`;
+
+  const notices = [];
+  if (draft.status === "escalate") {
+    notices.push(`Escalate to a human: ${draft.reason || "the knowledge base does not cover this ticket."}`);
+  }
+  if (draft.warning) notices.push(draft.warning);
+  els.draftNotice.textContent = notices.join(" ");
+  els.draftNotice.classList.toggle("hidden", notices.length === 0);
+  els.draftNotice.classList.toggle("escalate", draft.status === "escalate");
+
+  const isDraft = draft.status === "drafted";
+  els.draftText.classList.toggle("hidden", !isDraft);
+  els.draftActions.classList.toggle("hidden", !isDraft);
+  els.draftText.value = draft.final_reply ?? draft.reply ?? "";
+
+  els.draftCitations.innerHTML = (draft.citations || []).length
+    ? "Based on: " + draft.citations
+        .map((c) => `<span class="citation-chip" title="${escapeHtml(c.id)}">${escapeHtml(c.question)}</span>`)
+        .join("")
+    : "";
+
+  const decided = draft.outcome && draft.outcome !== "pending";
+  els.draftText.readOnly = decided;
+  els.draftSendBtn.disabled = decided;
+  els.draftDiscardBtn.disabled = decided;
+  els.draftOutcome.textContent = decided ? OUTCOME_LABELS[draft.outcome] || draft.outcome : "";
+}
+
+async function loadDraft(ticketId) {
+  state.draftTicketId = ticketId;
+  renderDraft(null);
+  try {
+    const data = await apiFetch(`/api/tickets/${ticketId}/draft-reply`);
+    if (state.selectedTicketId === ticketId) renderDraft(data.draft);
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+async function generateDraft() {
+  const ticketId = state.selectedTicketId;
+  if (!ticketId) return;
+  els.draftGenerateBtn.disabled = true;
+  els.draftGenerateBtn.textContent = "Drafting...";
+  try {
+    const data = await apiFetch(`/api/tickets/${ticketId}/draft-reply`, { method: "POST" });
+    if (state.selectedTicketId === ticketId) renderDraft(data.draft);
+  } catch (err) {
+    showToast(err.message);
+    renderDraft(state.draft);
+  } finally {
+    els.draftGenerateBtn.disabled = false;
+  }
+}
+
+async function setDraftOutcome(outcome) {
+  if (!state.draft) return;
+  const body = { outcome };
+  if (outcome === "sent") body.final_reply = els.draftText.value;
+  try {
+    const data = await apiFetch(`/api/drafts/${state.draft.id}`, {
+      method: "PATCH",
+      body: JSON.stringify(body),
+    });
+    renderDraft(data.draft);
   } catch (err) {
     showToast(err.message);
   }
@@ -310,8 +417,13 @@ els.newTicketForm.addEventListener("submit", async (event) => {
   select.addEventListener("change", loadTickets);
 });
 
+els.draftGenerateBtn.addEventListener("click", generateDraft);
+els.draftSendBtn.addEventListener("click", () => setDraftOutcome("sent"));
+els.draftDiscardBtn.addEventListener("click", () => setDraftOutcome("discarded"));
+
 els.closeDetail.addEventListener("click", () => {
   state.selectedTicketId = null;
+  state.draftTicketId = null;
   els.ticketDetail.classList.add("hidden");
   renderTicketTable();
 });

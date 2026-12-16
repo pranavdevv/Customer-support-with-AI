@@ -12,22 +12,31 @@ from typing import Any, Callable
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB_PATH = BASE_DIR / "data" / "tickets.db"
 
-VALID_INTENTS = ("billing", "technical", "account", "shipping", "refund", "general")
+# The 11 categories of the Bitext Customer Support dataset the classifier is trained on.
+VALID_INTENTS = (
+    "account",
+    "cancel",
+    "contact",
+    "delivery",
+    "feedback",
+    "invoice",
+    "order",
+    "payment",
+    "refund",
+    "shipping",
+    "subscription",
+)
 VALID_PRIORITIES = ("High", "Medium", "Low")
 VALID_STATUSES = ("Open", "In Progress", "Resolved")
 
 SAMPLE_TICKETS = [
     (
-        "Charged twice for monthly plan",
-        "I noticed two identical $29 charges on my credit card statement this morning. Please reverse the duplicate charge ASAP.",
+        "Payment declined at checkout",
+        "My card keeps getting declined when I try to pay for my order, even though it works everywhere else. Please fix this ASAP.",
     ),
     (
-        "Dashboard crashes on Android",
-        "Every time I open the analytics dashboard on my Pixel phone the app freezes and crashes immediately.",
-    ),
-    (
-        "Cannot login after 2FA phone switch",
-        "I got a new phone and lost my authenticator app. I cannot login to my account and need access urgently!",
+        "Cannot login after password reset",
+        "I reset my password but I still cannot login to my account and need access urgently!",
     ),
     (
         "Package marked delivered but missing",
@@ -35,19 +44,23 @@ SAMPLE_TICKETS = [
     ),
     (
         "Defective headphones refund request",
-        "The left speaker stopped working after two days. I want to return them for a full refund.",
+        "The left speaker stopped working after two days. I want to return them and get my money back.",
     ),
     (
-        "Student discount availability",
-        "Just wondering if you offer any student or university discount on your annual plans, no rush.",
+        "Unsubscribe from promotional emails",
+        "Please remove me from your newsletter and marketing emails, no rush.",
     ),
     (
-        "API returning 500 errors on export",
-        "Our nightly CSV export job has been down for an hour with 500 Internal Server Error responses.",
+        "Need a copy of my invoice",
+        "When you get a chance, could you send me the invoice for my last purchase? I need it for my expense report.",
     ),
     (
-        "Update account billing email",
-        "When you get a chance, please let me know how to change the email address on my account.",
+        "Change delivery address",
+        "I entered the wrong shipping address for order #77310. Can you update it to my new address before it ships?",
+    ),
+    (
+        "Want to speak to a human agent",
+        "Your chatbot keeps going in circles. How can I talk to a real customer service person?",
     ),
 ]
 
@@ -102,6 +115,25 @@ def init_db(db_path: Path | str = DEFAULT_DB_PATH) -> None:
                 status TEXT DEFAULT 'Open',
                 intent_overridden INTEGER DEFAULT 0,
                 priority_overridden INTEGER DEFAULT 0,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS reply_drafts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+                status TEXT NOT NULL,
+                reply TEXT,
+                citations TEXT,
+                source_ids TEXT,
+                mode TEXT,
+                model TEXT,
+                reason TEXT,
+                warning TEXT,
+                outcome TEXT DEFAULT 'pending',
+                final_reply TEXT,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             )
             """
@@ -260,6 +292,108 @@ def get_stats(db_path: Path | str = DEFAULT_DB_PATH) -> dict[str, Any]:
         "by_priority": by_priority,
         "by_status": by_status,
     }
+
+
+VALID_DRAFT_OUTCOMES = ("sent", "discarded")
+
+
+def _draft_row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
+    """Convert a reply_drafts row into a JSON-serializable dict."""
+
+    def _load(raw: str | None) -> list[Any]:
+        try:
+            return json.loads(raw) if raw else []
+        except json.JSONDecodeError:
+            return []
+
+    return {
+        "id": row["id"],
+        "ticket_id": row["ticket_id"],
+        "status": row["status"],
+        "reply": row["reply"] or "",
+        "citations": _load(row["citations"]),
+        "source_ids": _load(row["source_ids"]),
+        "mode": row["mode"],
+        "model": row["model"],
+        "reason": row["reason"] or "",
+        "warning": row["warning"] or "",
+        "outcome": row["outcome"],
+        "final_reply": row["final_reply"],
+        "created_at": row["created_at"],
+    }
+
+
+def create_draft(
+    ticket_id: int, draft: dict[str, Any], db_path: Path | str = DEFAULT_DB_PATH
+) -> dict[str, Any]:
+    """Store a generated reply draft (output of triage.rag.draft_reply)."""
+    with _get_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO reply_drafts (
+                ticket_id, status, reply, citations, source_ids, mode, model, reason, warning
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                ticket_id,
+                draft["status"],
+                draft.get("reply", ""),
+                json.dumps(draft.get("citations", [])),
+                json.dumps([s["id"] for s in draft.get("sources", [])]),
+                draft.get("mode"),
+                draft.get("model"),
+                draft.get("reason", ""),
+                draft.get("warning", ""),
+            ),
+        )
+        conn.commit()
+        row = conn.execute(
+            "SELECT * FROM reply_drafts WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone()
+    return _draft_row_to_dict(row)
+
+
+def get_latest_draft(
+    ticket_id: int, db_path: Path | str = DEFAULT_DB_PATH
+) -> dict[str, Any] | None:
+    """Return the most recent reply draft for a ticket, or None."""
+    with _get_connection(db_path) as conn:
+        row = conn.execute(
+            "SELECT * FROM reply_drafts WHERE ticket_id = ? ORDER BY id DESC LIMIT 1",
+            (ticket_id,),
+        ).fetchone()
+    return _draft_row_to_dict(row) if row is not None else None
+
+
+def update_draft_outcome(
+    draft_id: int,
+    outcome: str,
+    final_reply: str | None = None,
+    db_path: Path | str = DEFAULT_DB_PATH,
+) -> dict[str, Any] | None:
+    """Record what the agent did with a draft.
+
+    'sent' with a final_reply that differs from the draft is stored as 'edited', so
+    acceptance rate and edit rate can be measured later.
+    """
+    with _get_connection(db_path) as conn:
+        row = conn.execute("SELECT * FROM reply_drafts WHERE id = ?", (draft_id,)).fetchone()
+        if row is None:
+            return None
+        stored_outcome = outcome
+        if outcome == "sent":
+            final = (final_reply if final_reply is not None else row["reply"] or "").strip()
+            stored_outcome = "sent" if final == (row["reply"] or "").strip() else "edited"
+        else:
+            final = None
+        conn.execute(
+            "UPDATE reply_drafts SET outcome = ?, final_reply = ? WHERE id = ?",
+            (stored_outcome, final, draft_id),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM reply_drafts WHERE id = ?", (draft_id,)).fetchone()
+    return _draft_row_to_dict(row)
 
 
 def seed_if_empty(

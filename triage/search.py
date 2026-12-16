@@ -141,6 +141,63 @@ class FAQSearchEngine:
             for idx in top_indices
         ]
 
+    @property
+    def relevance_threshold(self) -> float:
+        """Minimum semantic similarity for an FAQ to count as relevant context.
+
+        Calibrated per backend: MiniLM puts on-topic support queries around 0.6-0.8
+        and off-topic ones below 0.2; LSA similarities are spread differently.
+        """
+        return 0.35 if self.semantic_backend == "sentence-transformers" else 0.25
+
+    def retrieve(
+        self,
+        query: str,
+        k: int = 5,
+        intent: str = "",
+        category_boost: float = 0.05,
+        min_semantic: float | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return relevance-gated FAQ context for RAG.
+
+        Ranks by hybrid score (plus a small boost for FAQs whose category matches the
+        predicted intent) but only keeps FAQs whose *semantic* score clears the
+        threshold. The hybrid score alone can't gate: BM25 is max-normalised, so the
+        top keyword hit always scores 1.0 even for off-topic queries.
+        """
+        if not query.strip():
+            return []
+        threshold = self.relevance_threshold if min_semantic is None else min_semantic
+
+        kw = self._keyword_scores(query)
+        sem = self._semantic_scores(query)
+        hybrid = 0.4 * kw + 0.6 * sem
+        if intent:
+            boost = np.array(
+                [category_boost if faq.get("category") == intent else 0.0 for faq in self.faqs],
+                dtype=np.float32,
+            )
+            hybrid = hybrid + boost
+
+        results: list[dict[str, Any]] = []
+        for idx in np.argsort(hybrid)[::-1]:
+            if float(sem[idx]) < threshold:
+                continue
+            faq = self.faqs[idx]
+            results.append(
+                {
+                    "id": faq["id"],
+                    "category": faq.get("category", ""),
+                    "question": faq["question"],
+                    "answer": faq["answer"],
+                    "score": round(float(hybrid[idx]), 4),
+                    "semantic_score": round(float(sem[idx]), 4),
+                }
+            )
+            if len(results) >= k:
+                break
+        return results
+
 
 _default_engine: FAQSearchEngine | None = None
 

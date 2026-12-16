@@ -14,16 +14,21 @@ from triage.db import (
     DEFAULT_DB_PATH,
     VALID_INTENTS,
     VALID_PRIORITIES,
+    VALID_DRAFT_OUTCOMES,
     VALID_STATUSES,
+    create_draft,
     create_ticket,
+    get_latest_draft,
     get_stats,
     get_ticket,
     init_db,
     list_tickets,
     seed_if_empty,
+    update_draft_outcome,
     update_ticket,
 )
 from triage.priority import score_priority
+from triage.rag import draft_reply
 from triage.search import get_search_engine, search
 
 
@@ -48,6 +53,8 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH, seed: bool = True) -> Flas
     """Application factory so tests can inject an isolated SQLite database."""
     flask_app = Flask(__name__)
     flask_app.config["DB_PATH"] = Path(db_path)
+    # Optional injected Anthropic client (tests pass a fake); None = create one per call.
+    flask_app.config.setdefault("LLM_CLIENT", None)
 
     init_db(flask_app.config["DB_PATH"])
     # Warm up the FAQ search index once at startup rather than on the first request.
@@ -144,6 +151,43 @@ def create_app(db_path: Path | str = DEFAULT_DB_PATH, seed: bool = True) -> Flas
         combined_text = f"{ticket['subject']}. {ticket['description']}"
         suggestions = search(combined_text, mode="hybrid", k=3)
         return jsonify({"ticket_id": ticket_id, "suggestions": suggestions})
+
+    @flask_app.post("/api/tickets/<int:ticket_id>/draft-reply")
+    def api_create_draft(ticket_id: int):
+        ticket = get_ticket(ticket_id, db_path=flask_app.config["DB_PATH"])
+        if ticket is None:
+            return jsonify({"error": f"Ticket {ticket_id} not found."}), 404
+
+        result = draft_reply(ticket, client=flask_app.config.get("LLM_CLIENT"))
+        draft = create_draft(ticket_id, result, db_path=flask_app.config["DB_PATH"])
+        return jsonify({"draft": draft, "sources": result["sources"]}), 201
+
+    @flask_app.get("/api/tickets/<int:ticket_id>/draft-reply")
+    def api_get_draft(ticket_id: int):
+        if get_ticket(ticket_id, db_path=flask_app.config["DB_PATH"]) is None:
+            return jsonify({"error": f"Ticket {ticket_id} not found."}), 404
+        draft = get_latest_draft(ticket_id, db_path=flask_app.config["DB_PATH"])
+        return jsonify({"draft": draft})
+
+    @flask_app.patch("/api/drafts/<int:draft_id>")
+    def api_update_draft(draft_id: int):
+        payload = request.get_json(silent=True) or {}
+        outcome = payload.get("outcome")
+        final_reply = payload.get("final_reply")
+        if outcome not in VALID_DRAFT_OUTCOMES:
+            return (
+                jsonify({"error": f"outcome must be one of: {', '.join(VALID_DRAFT_OUTCOMES)}"}),
+                400,
+            )
+        if final_reply is not None and not isinstance(final_reply, str):
+            return jsonify({"error": "'final_reply' must be a string."}), 400
+
+        updated = update_draft_outcome(
+            draft_id, outcome, final_reply=final_reply, db_path=flask_app.config["DB_PATH"]
+        )
+        if updated is None:
+            return jsonify({"error": f"Draft {draft_id} not found."}), 404
+        return jsonify({"draft": updated})
 
     @flask_app.get("/api/search")
     def api_search():
